@@ -1,0 +1,50 @@
+-- [[ Rscripts Risk Notice ]]
+-- This script is not verified by rscripts.net. Deal with caution.
+--
+-- Stay safe:
+--   • Never log in on unofficial Roblox sites or lookalike domains.
+--   • Real Roblox links use roblox.com (check the .com ending).
+--   • Treat fake Roblox login / "claim reward" pages as phishing.
+-- [[ End Rscripts Risk Notice ]]
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local lp = Players.LocalPlayer
+
+local ijConn = nil
+local ijOn = false
+
+local function startIJ()
+	if ijConn then ijConn:Disconnect() end
+	ijOn = true
+
+	ijConn = UserInputService.JumpRequest:Connect(function()
+		local c = lp.Character
+		if not c then return end
+
+		local hum = c:FindFirstChildOfClass("Humanoid")
+		local hrp = c:FindFirstChild("HumanoidRootPart")
+
+		if hum and hrp and hum.Health > 0 then
+			hrp.AssemblyLinearVelocity = Vector3.new(
+				hrp.AssemblyLinearVelocity.X,
+				50,
+				hrp.AssemblyLinearVelocity.Z
+			)
+		end
+	end)
+end
+
+local function stopIJ()
+	if ijConn then
+		ijConn:Disconnect()
+		ijConn = nil
+	end
+	ijOn = false
+end
+
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "IJGui"
+gui.ResetOnSpawn = false
+gui.Parent = lp:WaitForChild("PlayerGui")
