@@ -48,3 +48,42 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "IJGui"
 gui.ResetOnSpawn = false
 gui.Parent = lp:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0,180,0,90)
+frame.Position = UDim2.new(0.4,0,0.4,0)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,35)
+title.BackgroundTransparency = 1
+title.Text = "Infinite Jump"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextScaled = true
+title.Font = Enum.Font.SourceSansBold
+title.Parent = frame
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0.8,0,0,35)
+button.Position = UDim2.new(0.1,0,0.5,0)
+button.BackgroundColor3 = Color3.fromRGB(60,60,60)
+button.TextColor3 = Color3.new(1,1,1)
+button.TextScaled = true
+button.Font = Enum.Font.SourceSansBold
+button.Text = "Disabled"
+button.Parent = frame
+
+
+button.MouseButton1Click:Connect(function()
+	if ijOn then
+		stopIJ()
+		button.Text = "Disabled"
+	else
+		startIJ()
+		button.Text = "Enabled"
+	end
+end)
